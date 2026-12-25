@@ -1,22 +1,15 @@
-# Alisnad Replica v2 — Flutter
+# Alisnad Dark UI – Flutter
 
-Arabic RTL Android shopping-demo UI inspired by the public Alisnad website.
+نسخة Flutter مستقلة بواجهة عربية داكنة مستوحاة من التسجيل المرسل: خلفية فحمية، بطاقات داكنة، أحمر للتأكيد، شريط تنقل سفلي، سلايدر تلقائي، قائمة جانبية متحركة مع تعتيم وتمويه، وأقسام متجر وخدمات.
 
-## Build
-```bash
-flutter create . --platforms=android --project-name alisnad_replica
-flutter pub get
-flutter run
-```
+## بناء APK عبر GitHub
+1. ارفع محتويات المشروع إلى مستودع GitHub.
+2. افتح تبويب Actions وشغّل `Build Android APK`.
+3. بعد اكتمال البناء نزّل artifact باسم `alisnad-release-apk`.
 
-## Release APK
-```bash
-flutter build apk --release
-```
-
-## Notes
-- Product photos are loaded from publicly visible `img.alisnad.iq` image URLs; internet is required.
-- The banners, product cards, category row, navigation, product details, local cart and comparison are demo UI.
-- Cart is local only. No checkout, payment, real order, account or stock integration exists.
-- This is an independent fan/demo implementation, not an official Alisnad app.
-- Exact pixel matching requires the site's current CSS/design tokens, all assets and permission to reuse them. This project reproduces visible structure and sample assets, not a guaranteed pixel-perfect clone.
+## ملاحظات
+- هذا مشروع واجهة تجريبية مستقل، وليس تطبيقاً رسمياً ولا يتصل بقاعدة بيانات الإسناد.
+- لا توجد مدفوعات أو طلبات حقيقية.
+- أسماء المنتجات والصور والأسعار في النموذج توضيحية وليست كتالوجاً موثقاً.
+- بعض الصور تُحمّل من Unsplash وتتطلب اتصال إنترنت.
+- الألوان مأخوذة كتقدير بصري من التسجيل: الخلفية #161518، البطاقات #201F24، الأحمر #DA1628.

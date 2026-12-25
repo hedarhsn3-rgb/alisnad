@@ -1,7 +1,7 @@
-name: alisnad_replica
-description: Independent Arabic shopping demo inspired by Alisnad website layout.
+name: alisnad_dark_replica
+description: Independent Flutter UI recreation of Alisnad store experience.
 publish_to: 'none'
-version: 2.0.0+2
+version: 1.0.0+1
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -10,10 +10,12 @@ dependencies:
   flutter:
     sdk: flutter
   google_fonts: ^6.2.1
+  cached_network_image: ^3.4.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_lints: ^4.0.0
 
 flutter:
   uses-material-design: true
