@@ -1,11 +1,9 @@
-
 name: Build Alisnad APK
 
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions:
   contents: read
@@ -13,7 +11,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,17 +27,26 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Generate Android project
-        run: flutter create . --platforms=android --project-name alisnad_clone
+      - name: Generate Android platform files
+        run: flutter create . --platforms=android --project-name alisnad_replica
 
-      - name: Install dependencies
+      - name: Ensure internet permission for product images
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          grep -q 'android.permission.INTERNET' "$MANIFEST" || \
+            sed -i '/<manifest/a\\    <uses-permission android:name="android.permission.INTERNET"/>' "$MANIFEST"
+
+      - name: Install packages
         run: flutter pub get
 
-      - name: Build APK
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Build release APK
         run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Alisnad-APK
+          name: Alisnad-Replica-APK
           path: build/app/outputs/flutter-apk/app-release.apk
