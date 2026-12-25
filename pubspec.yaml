@@ -1,7 +1,7 @@
-name: alisnad_clone
-description: Independent Alisnad-style shopping demo app.
+name: alisnad_replica
+description: Independent Arabic shopping demo inspired by Alisnad website layout.
 publish_to: 'none'
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: '>=3.3.0 <4.0.0'

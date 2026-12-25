@@ -1,18 +1,22 @@
-# Alisnad Flutter Demo
+# Alisnad Replica v2 — Flutter
 
-تطبيق Android تجريبي مستقل بواجهة عربية RTL.
+Arabic RTL Android shopping-demo UI inspired by the public Alisnad website.
 
-## التشغيل
-1. ثبّت Flutter و Android SDK على جهاز التطوير.
-2. افتح مجلد المشروع.
-3. نفّذ:
-   flutter pub get
-   flutter run
+## Build
+```bash
+flutter create . --platforms=android --project-name alisnad_replica
+flutter pub get
+flutter run
+```
 
-## بناء APK
+## Release APK
+```bash
 flutter build apk --release
+```
 
-## ملاحظات
-- المنتجات والأسعار داخل `lib/main.dart` بيانات تجريبية.
-- السلة محلية داخل الذاكرة ولا تنفذ دفعاً أو طلباً.
-- الصور الأصلية والخطوط والأقسام التفصيلية تحتاج ملفات أصول مرخّصة أو API/إذن من صاحب الموقع.
+## Notes
+- Product photos are loaded from publicly visible `img.alisnad.iq` image URLs; internet is required.
+- The banners, product cards, category row, navigation, product details, local cart and comparison are demo UI.
+- Cart is local only. No checkout, payment, real order, account or stock integration exists.
+- This is an independent fan/demo implementation, not an official Alisnad app.
+- Exact pixel matching requires the site's current CSS/design tokens, all assets and permission to reuse them. This project reproduces visible structure and sample assets, not a guaranteed pixel-perfect clone.
