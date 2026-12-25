@@ -30,6 +30,9 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Generate Android project
+        run: flutter create . --platforms=android --project-name alisnad_clone
+
       - name: Install dependencies
         run: flutter pub get
 
